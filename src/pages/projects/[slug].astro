@@ -1,0 +1,82 @@
+---
+import Base from '../../layouts/Base.astro';
+import Contours from '../../components/Contours.astro';
+import DraftNote from '../../components/DraftNote.astro';
+import Icon from '../../components/Icon.astro';
+import { render } from 'astro:content';
+import { getProjects, url } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((p, i) => ({
+    params: { slug: p.id },
+    props: { project: p, prev: projects[i - 1], next: projects[i + 1] },
+  }));
+}
+const { project, prev, next } = Astro.props;
+const d = project.data;
+const { Content } = await render(project);
+---
+<Base title={d.title} description={d.summary} type="article" image={d.cover?.src}>
+  <section class="project-hero">
+    <Contours seed={d.title.length} />
+    <div class="wrap">
+      <p class="eyebrow"><a href={url('/projects/')}>Projects</a> · {d.category}</p>
+      <h1>{d.title}</h1>
+      <p>{d.summary}</p>
+      <dl class="facts">
+        <div><dt>When</dt><dd>{d.period}</dd></div>
+        {d.context && <div><dt>Context</dt><dd>{d.context}</dd></div>}
+        {d.team && <div><dt>Team</dt><dd>{d.team}</dd></div>}
+      </dl>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap layout-2">
+      <article class="prose">
+        <DraftNote status={d.status} note={d.note} />
+        {d.cover && (
+          <figure style="margin-bottom:2rem">
+            <img src={url(d.cover.src)} alt={d.cover.alt} width="1200" height="675" style="border-radius:14px" />
+            {d.cover.caption && <figcaption>{d.cover.caption}</figcaption>}
+          </figure>
+        )}
+        <Content />
+        {d.gallery.length > 0 && (
+          <>
+            <h2>Images</h2>
+            <div class="figure-grid">
+              {d.gallery.map((g) => (
+                <figure>
+                  <img src={url(g.src)} alt={g.alt} loading="lazy" decoding="async" style="border-radius:10px" />
+                  {g.caption && <figcaption>{g.caption}</figcaption>}
+                </figure>
+              ))}
+            </div>
+          </>
+        )}
+      </article>
+      <aside class="aside">
+        {d.tools.length > 0 && (
+          <div class="panel"><h2>Tools and methods</h2><ul class="tags">{d.tools.map((t) => <li>{t}</li>)}</ul></div>
+        )}
+        {d.tags.length > 0 && (
+          <div class="panel"><h2>Topics</h2><ul class="tags">{d.tags.map((t) => <li>{t}</li>)}</ul></div>
+        )}
+        {(d.links.length > 0 || d.documents.length > 0) && (
+          <div class="panel">
+            <h2>Links and documents</h2>
+            <ul style="list-style:none;padding:0;margin:0;display:grid;gap:.5rem">
+              {d.links.map((l) => <li><a href={url(l.url)} rel="noopener" target={l.url.startsWith('http') ? '_blank' : undefined}>{l.label}</a></li>)}
+              {d.documents.map((l) => <li><a href={url(l.url)} style="display:inline-flex;gap:.4rem;align-items:center"><Icon name="doc" />{l.label}</a></li>)}
+            </ul>
+          </div>
+        )}
+      </aside>
+    </div>
+    <nav class="wrap" aria-label="More projects" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--line)">
+      <span>{prev && <a href={url(`/projects/${prev.id}/`)}>← {prev.data.title}</a>}</span>
+      <span>{next && <a href={url(`/projects/${next.id}/`)}>{next.data.title} →</a>}</span>
+    </nav>
+  </section>
+</Base>

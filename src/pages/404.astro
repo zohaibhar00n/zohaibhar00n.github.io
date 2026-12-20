@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/site';
+---
+<Base title="Page not found" noindex>
+  <section class="section"><div class="wrap narrow">
+    <p class="eyebrow">404</p>
+    <h1>Page not found</h1>
+    <p>The page may have moved. Try the <a href={url('/')}>home page</a> or the <a href={url('/projects/')}>project list</a>.</p>
+  </div></section>
+</Base>

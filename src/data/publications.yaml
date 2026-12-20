@@ -1,0 +1,19 @@
+# Add papers, abstracts, posters and technical reports here. Example:
+# - id: some-paper
+#   title: Title of the paper
+#   authors: Zohaib Haroon, Co-author Name
+#   venue: Conference or journal name
+#   year: 2026
+#   kind: Conference abstract
+#   stage: Abstract accepted
+#   url: https://doi.org/...
+#   status: approved
+- id: imc-2026-safety-audits
+  title: 'Integrating Safety Audits into Sustainable Mining Practices: A Case Study of Underground Coal Mines in Punjab'
+  authors: Zohaib Haroon and co-authors
+  venue: International Multidisciplinary Conference (IMC 2026), UET Lahore
+  year: 2026
+  kind: Conference abstract
+  stage: Abstract accepted
+  status: approved
+  note: From Zohaib's CV. Replace "and co-authors" with the full author list in order.

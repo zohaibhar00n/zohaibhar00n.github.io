@@ -1,0 +1,11 @@
+# Real photos from labs, mine visits and fieldwork. Put image files in public/images/gallery/.
+# Only add photos Zohaib took or has permission to use, with nothing confidential in view.
+# Example:
+# - id: field-visit-1
+#   src: /images/gallery/field-visit-1.jpg
+#   alt: Short description of what the photo shows, for screen readers
+#   caption: One line about the photo
+#   place: Site or lab name
+#   date: July 2026
+#   status: approved
+[]

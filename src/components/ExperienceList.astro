@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
+import DraftNote from './DraftNote.astro';
+import StatusBadge from './StatusBadge.astro';
+interface Props { items: CollectionEntry<'experience'>[] }
+const { items } = Astro.props;
+const rendered = await Promise.all(items.map(async (e) => ({ e, Content: (await render(e)).Content })));
+const typeLabel = { internship: 'Internship', work: 'Work', training: 'Training', leadership: 'Leadership', volunteer: 'Volunteer' } as const;
+---
+<ol class="timeline">
+  {rendered.map(({ e, Content }) => (
+    <li class="reveal">
+      <h2 class="h3">{e.data.role} <StatusBadge status={e.data.status} /></h2>
+      <div class="org">{e.data.organization}{e.data.location && `, ${e.data.location}`}</div>
+      <div class="when">{typeLabel[e.data.type]} · {e.data.period}</div>
+      <DraftNote status={e.data.status} note={e.data.note} />
+      <p style="margin-top:.6rem">{e.data.summary}</p>
+      {e.data.highlights.length > 0 && <ul>{e.data.highlights.map((h) => <li>{h}</li>)}</ul>}
+      <div class="muted"><Content /></div>
+      {e.data.skills.length > 0 && <ul class="tags" aria-label="Skills">{e.data.skills.map((s) => <li>{s}</li>)}</ul>}
+    </li>
+  ))}
+</ol>

@@ -1,0 +1,150 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/source-serif-4';
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import { getProfile, getSections, url, SHOW_DRAFTS } from '../lib/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article' | 'profile';
+  noindex?: boolean;
+}
+const profile = await getProfile();
+const { all, visible } = await getSections();
+const { title, description, image = '/og-image.png', type = 'website', noindex = false } = Astro.props;
+
+const fullTitle = title ? `${title} | ${profile.name}` : `${profile.name}${profile.headline ? ` | ${profile.headline.split(' at ')[0]}` : ''}`;
+const desc = description ?? (profile.intro || profile.headline || 'Personal portfolio');
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(url(image), Astro.site).href;
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path === url(href) || (href !== '/' && path.startsWith(url(href)));
+const mainNav = visible.filter((s) => s.main);
+const footerNav = visible;
+const sameAs = [profile.links.linkedin, profile.links.github, profile.links.orcid, profile.links.googleScholar].filter(Boolean);
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  url: new URL(url('/'), Astro.site).href,
+  ...(profile.headline && { jobTitle: profile.headline }),
+  ...(profile.headline && { affiliation: { '@type': 'CollegeOrUniversity', name: 'University of Engineering and Technology, Lahore' } }),
+  ...(profile.focusAreas.length && { knowsAbout: profile.focusAreas }),
+  ...(sameAs.length && { sameAs }),
+};
+const robots = noindex || SHOW_DRAFTS ? 'noindex, nofollow' : 'index, follow';
+---
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
+    <link rel="sitemap" href={url('/sitemap.xml')} />
+    <meta name="theme-color" content="#0b1d33" />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${profile.name}, portfolio`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={desc} />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(personLd)} />
+    <script is:inline>document.documentElement.classList.replace('no-js', 'js');</script>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    {SHOW_DRAFTS && (
+      <div class="draft-ribbon no-print" role="region" aria-label="Drafts preview notice"><strong>Drafts preview.</strong> Yellow and blue notes mark content that is not approved yet. The live site hides it.</div>
+    )}
+    <header class="site-header">
+      <div class="wrap bar">
+        <a class="brand" href={url('/')}>
+          <span class="brand-mark" aria-hidden="true">{profile.name.split(' ').map((w) => w[0]).join('').slice(0, 2)}</span>
+          <span>{profile.name}</span>
+        </a>
+        {mainNav.length > 0 && (<>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">
+          <Icon name="menu" /> Menu
+        </button>
+        <nav id="site-nav" class="site-nav" aria-label="Main">
+          <ul class="nav-list">
+            {mainNav.map((s) => (
+              <li><a href={url(s.href)} aria-current={isCurrent(s.href) ? 'page' : undefined}>{s.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+        </>)}
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <p style="color:#fff;font-family:var(--font-serif);font-size:1.25rem;margin:0 0 .4rem">{profile.name}</p>
+            {profile.headline && <p>{profile.headline}</p>}
+            <p style="display:flex;gap:1rem;flex-wrap:wrap">
+              {profile.links.linkedin && <a href={profile.links.linkedin} rel="me noopener" target="_blank">LinkedIn</a>}
+              {profile.links.github && <a href={profile.links.github} rel="me noopener" target="_blank">GitHub</a>}
+              {profile.links.email && <a href={`mailto:${profile.links.email}`}>Email</a>}
+            </p>
+          </div>
+          <nav aria-label="All pages">
+            <ul class="footer-links">
+              <li><a href={url('/')}>Home</a></li>
+              {footerNav.map((s) => <li><a href={url(s.href)}>{s.label}</a></li>)}
+            </ul>
+          </nav>
+        </div>
+        <p class="fine">© {new Date().getFullYear()} {profile.name}. Site built with Astro and hosted for free on GitHub Pages.</p>
+      </div>
+    </footer>
+
+    <script>
+      const btn = document.querySelector<HTMLButtonElement>('.menu-button');
+      const nav = document.getElementById('site-nav');
+      btn?.addEventListener('click', () => {
+        const open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!open));
+        nav?.classList.toggle('open', !open);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && nav?.classList.contains('open')) {
+          nav.classList.remove('open');
+          btn?.setAttribute('aria-expanded', 'false');
+          btn?.focus();
+        }
+      });
+      const io = 'IntersectionObserver' in window
+        ? new IntersectionObserver((entries) => entries.forEach((en) => {
+            if (en.isIntersecting) { en.target.classList.add('in'); io?.unobserve(en.target); }
+          }), { rootMargin: '0px 0px -8% 0px' })
+        : null;
+      document.querySelectorAll('.reveal').forEach((el) => (io ? io.observe(el) : el.classList.add('in')));
+    </script>
+    {profile.goatcounterCode && !SHOW_DRAFTS && (
+      <script is:inline async data-goatcounter={`https://${profile.goatcounterCode}.goatcounter.com/count`} src="https://gc.zgo.at/count.js"></script>
+    )}
+    {all.length === 0 && <span />}
+  </body>
+</html>

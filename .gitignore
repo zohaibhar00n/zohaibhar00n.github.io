@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-drafts/
+.astro/
+# LinkedIn export files and import reports stay on your computer
+imports/
+*.zip
+.DS_Store
+Thumbs.db
+.env

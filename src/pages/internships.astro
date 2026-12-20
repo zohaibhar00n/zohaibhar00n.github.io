@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import ExperienceList from '../components/ExperienceList.astro';
+import { getExperience } from '../lib/site';
+const items = await getExperience('internship');
+---
+<Base title="Internships" description="Industrial internships at mines and mineral processing plants." noindex={items.length === 0}>
+  <PageHead eyebrow="Experience" title="Internships" lede="Industrial internships at mining and processing sites." />
+  <section class="section">
+    <div class="wrap narrow">
+      {items.length === 0 ? <p class="empty">Nothing listed yet.</p> : <ExperienceList items={items} />}
+    </div>
+  </section>
+</Base>

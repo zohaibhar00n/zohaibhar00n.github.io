@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import Contours from '../components/Contours.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import DraftNote from '../components/DraftNote.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import Icon from '../components/Icon.astro';
+import { getProfile, getSections, url, SHOW_DRAFTS } from '../lib/site';
+
+const profile = await getProfile();
+const { counts, visible } = await getSections();
+const projects = counts.projects;
+const featured = (projects.filter((p) => p.data.featured).length ? projects.filter((p) => p.data.featured) : projects).slice(0, 3);
+const timeline = [
+  ...counts.education.map((e) => ({ title: e.data.degree, org: e.data.institution, when: e.data.period, date: e.data.sortDate, status: e.data.status })),
+  ...[...counts.internships, ...counts.nonInternship.filter((e) => e.data.type === 'leadership')].map((e) => ({ title: e.data.role, org: e.data.organization, when: e.data.period, date: e.data.sortDate, status: e.data.status })),
+].sort((a, b) => b.date.getTime() - a.date.getTime()).slice(0, 5);
+const hasCv = visible.some((s) => s.href === '/cv/');
+const p = profile.raw;
+---
+<Base>
+  <section class="hero">
+    <Contours seed={7} density={16} />
+    <div class="wrap hero-inner">
+      <div>
+        <p class="eyebrow">Mining engineering portfolio</p>
+        <h1>{profile.name}</h1>
+        {profile.headline && <p class="headline">{profile.headline}</p>}
+        {profile.intro && <p class="lede">{profile.intro}</p>}
+        {SHOW_DRAFTS && <DraftNote status={p.introStatus} note={p.introNote} />}
+        {profile.focusAreas.length > 0 && (
+          <ul class="chips" aria-label="Focus areas">{profile.focusAreas.map((f) => <li class="chip">{f}</li>)}</ul>
+        )}
+        <div class="actions">
+          {projects.length > 0 && <a class="btn btn-primary" href={url('/projects/')}>View projects <Icon name="arrow" /></a>}
+          {hasCv && <a class="btn btn-ghost" href={url('/cv/')}><Icon name="download" /> CV</a>}
+          {profile.links.linkedin && <a class="btn btn-ghost" href={profile.links.linkedin} rel="me noopener" target="_blank"><Icon name="linkedin" /> LinkedIn</a>}
+        </div>
+      </div>
+      {profile.photo.src ? (
+        <div class="hero-photo"><img src={url(profile.photo.src)} alt={profile.photo.alt} width="600" height="750" fetchpriority="high" /></div>
+      ) : SHOW_DRAFTS ? (
+        <div class="hero-photo placeholder">Draft: add a professional portrait to public/images/ and set photo.src in profile.yaml</div>
+      ) : null}
+    </div>
+  </section>
+
+  {featured.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="eyebrow">Selected work</p><h2>Projects</h2></div>
+          <a href={url('/projects/')}>All projects →</a>
+        </div>
+        <div class="grid">{featured.map((proj, i) => <ProjectCard project={proj} index={i} />)}</div>
+      </div>
+    </section>
+  )}
+
+  {timeline.length > 0 && (
+    <section class="section alt">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="eyebrow">Path so far</p><h2>Education and experience</h2></div>
+        </div>
+        <ol class="timeline narrow">
+          {timeline.map((t) => (
+            <li class="reveal">
+              <h3>{t.title} <StatusBadge status={t.status} /></h3>
+              <div class="org">{t.org}</div>
+              <div class="when">{t.when}</div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )}
+
+  {(profile.availability || profile.links.email || profile.links.linkedin) && (
+    <section class="section">
+      <div class="wrap narrow">
+        <p class="eyebrow">Get in touch</p>
+        <h2 style="margin-top:0">Contact</h2>
+        {profile.availability && <p>{profile.availability}</p>}
+        <div class="actions" style="margin-top:1rem">
+          {profile.links.email && <a class="btn btn-outline" href={`mailto:${profile.links.email}`}><Icon name="mail" /> Email</a>}
+          {profile.links.linkedin && <a class="btn btn-outline" href={profile.links.linkedin} rel="me noopener" target="_blank"><Icon name="linkedin" /> LinkedIn</a>}
+          {profile.links.github && <a class="btn btn-outline" href={profile.links.github} rel="me noopener" target="_blank"><Icon name="github" /> GitHub</a>}
+        </div>
+      </div>
+    </section>
+  )}
+</Base>

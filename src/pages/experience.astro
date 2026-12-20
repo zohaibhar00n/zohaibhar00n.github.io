@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import ExperienceList from '../components/ExperienceList.astro';
+import { getExperience, url } from '../lib/site';
+const items = await getExperience();
+const hasInternships = items.some((i) => i.data.type === 'internship');
+---
+<Base title="Experience" description="Professional experience, internships and training." noindex={items.length === 0}>
+  <PageHead eyebrow="Experience" title="Professional experience" lede="Industrial training, internships and other professional work.">
+    {hasInternships && <p style="font-size:1rem"><a href={url('/internships/')}>See internships only →</a></p>}
+  </PageHead>
+  <section class="section">
+    <div class="wrap narrow">
+      {items.length === 0 ? <p class="empty">Nothing listed yet.</p> : <ExperienceList items={items} />}
+    </div>
+  </section>
+</Base>

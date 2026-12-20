@@ -1,0 +1,28 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Contours from './Contours.astro';
+import StatusBadge from './StatusBadge.astro';
+import { url } from '../lib/site';
+interface Props { project: CollectionEntry<'projects'>; index?: number }
+const { project, index = 0 } = Astro.props;
+const d = project.data;
+const search = [d.title, d.summary, d.category, ...d.tags, ...d.tools].join(' ').toLowerCase();
+---
+<article class="card reveal" data-category={d.category} data-search={search}>
+  <div class="card-media">
+    {d.cover ? (
+      <img src={url(d.cover.src)} alt={d.cover.alt} loading="lazy" decoding="async" width="640" height="360" />
+    ) : (
+      <>
+        <Contours seed={index + 3} stroke="#8fb0d8" />
+        <span class="cat" aria-hidden="true">{d.category}</span>
+      </>
+    )}
+  </div>
+  <div class="card-body">
+    <div class="meta">{d.cover && <span>{d.category}</span>}<span>{d.period}</span> <StatusBadge status={d.status} /></div>
+    <h3><a href={url(`/projects/${project.id}/`)}>{d.title}</a></h3>
+    <p>{d.summary}</p>
+    {d.tags.length > 0 && <ul class="tags" aria-label="Topics">{d.tags.slice(0, 4).map((t) => <li>{t}</li>)}</ul>}
+  </div>
+</article>

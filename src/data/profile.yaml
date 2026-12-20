@@ -1,0 +1,63 @@
+# Site owner details. Each field with a `status` is shown on the live site only
+# when status is "approved". See docs/CONTENT-GUIDE.md.
+main:
+  name: Zohaib Haroon
+  nameStatus: approved
+  headline: Final-year Mining Engineering student at the University of Engineering and Technology (UET), Lahore
+  headlineStatus: approved
+  location: Lahore, Pakistan
+  locationStatus: approved
+  # One or two plain sentences for the home page.
+  intro: >-
+    I have trained at a cement company's limestone quarry and at three underground coal mines,
+    and my work so far covers drilling and blasting, haulage productivity, mine safety audits
+    and mineral processing research.
+  introStatus: approved
+  introNote: Based on the summary in Zohaib's CV (December 2026).
+  # Longer text for the About page. Plain paragraphs separated by blank lines.
+  about: |-
+    I am in the final year of a BSc in Mining Engineering at UET Lahore (2023 to 2027, CGPA 3.50
+    out of 4.00). My coursework has included mine design, explosives, mineral processing, mine
+    ventilation, and mining and environment.
+
+    In July 2026 I completed two industrial internships. At Geo Mineral Associates in Khokhar Bala,
+    Chakwal, I rotated through three underground coal mines working a thin Patala Formation seam by
+    advancing longwall, joined a theodolite traverse survey and carried out safety audits. At Bestway
+    Cement's quarry at Kallar Kahar, I documented bench drilling, blasting, haulage and the crushing
+    and pre-blending line that feeds the kiln.
+
+    My research work is in mine safety and mineral processing: an accepted IMC 2026 abstract on
+    safety audits in Punjab's underground coal mines, a final-year project on a lithium ore sample
+    from Shigar and on metal recovery from waste circuit boards, and a capstone on high-purity
+    alumina from Khushab bauxite. I also lead the Mentorship and Alumni Wing of the Society of
+    Mining Engineers at UET.
+  aboutStatus: approved
+  aboutNote: Based on Zohaib's CV and LinkedIn profile.
+  focusAreas:
+    - Mineral processing
+    - Lithium and critical minerals
+    - Mine safety and safety audits
+    - Drilling and blasting
+    - Surface and underground mining operations
+    - Engineering software
+  focusAreasStatus: approved
+  focusAreasNote: From the areas named in Zohaib's CV and LinkedIn profile.
+  availability: '[Draft: for example "Open to graduate trainee roles and fully funded Master''s programmes from 2027."]'
+  availabilityStatus: draft
+  links:
+    linkedin: https://www.linkedin.com/in/zohaibhar00n
+    github: https://github.com/zohaibhar00n
+    email: zohaibharoon888@gmail.com
+    orcid: ''
+    googleScholar: ''
+  linksStatus: approved
+  linksNote: Email and LinkedIn address as shown on Zohaib's CV. The phone number is left off on purpose.
+  photo:
+    src: ''
+    alt: Portrait of Zohaib Haroon
+  # Put Zohaib's CV at public/cv/ and write the file name here, for example Zohaib-Haroon-CV.pdf
+  cvFile: Zohaib-Haroon-CV.pdf
+  cvUpdated: December 2026
+  # Free, privacy-friendly visitor counts. Leave empty to turn analytics off.
+  # GoatCounter: create a free account at goatcounter.com and put its code here (for example "zohaib").
+  goatcounterCode: ''

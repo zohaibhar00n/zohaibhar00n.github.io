@@ -1,0 +1,70 @@
+- id: mining
+  group: Mining and safety
+  order: 1
+  items:
+    - name: Drilling and blast design
+      evidence: Blast-hole volume and charge calculations, Bestway Cement internship, July 2026
+      status: approved
+    - name: Haulage productivity
+      evidence: Haul-truck productivity estimate against crusher capacity, Bestway Cement internship
+      status: approved
+    - name: Safety auditing
+      evidence: Two underground coal mine audits with re-audit, Geo Mineral Associates internship
+      status: approved
+    - name: Rock mass classification (RMR, Q, GSI)
+      evidence: Listed on Zohaib's CV
+      status: approved
+    - name: Theodolite and GPS surveying
+      evidence: Traverse survey of Shaft No. 2, Geo Mineral Associates internship
+      status: approved
+    - name: Excavation and trenching safety
+      evidence: CIQ Excavation and Trenching Safety certificate, score 100/100
+      status: approved
+
+- id: processing
+  group: Mineral processing and laboratory
+  order: 2
+  items:
+    - name: Sampling and comminution
+      evidence: Jaw and roll crushing, riffle splitting and disc milling of an 81.5 kg lithium ore sample
+      status: approved
+    - name: Liberation size analysis
+      evidence: Khushab bauxite capstone (minus 200 mesh, 75 µm)
+      status: approved
+    - name: CERCHAR abrasivity testing
+      evidence: Listed on Zohaib's CV
+      status: approved
+    - name: Dust emission estimates with US EPA AP-42 factors
+      evidence: Silica dust group report, December 2026
+      status: approved
+
+- id: software
+  group: Software
+  order: 3
+  items:
+    - name: Python and Streamlit
+      evidence: BeneSim simulator; photo-based safety scoring app
+      status: approved
+    - name: RS2 (geotechnical analysis)
+      evidence: Listed on Zohaib's CV
+      status: approved
+    - name: Microsoft Excel and Office
+      evidence: Listed on Zohaib's CV
+      status: approved
+    - name: Data analytics and business intelligence
+      evidence: DigiSkills Training Program course, April to July 2026
+      status: approved
+
+- id: professional
+  group: Project and team skills
+  order: 4
+  items:
+    - name: Project management
+      evidence: Google Project Management certificate; HunarVerify project at Amal Academy
+      status: approved
+    - name: Technical documentation and report writing
+      evidence: Two internship reports; Director of Documentation, SoME
+      status: approved
+    - name: Team leadership
+      evidence: Head of the SoME Mentorship and Alumni Wing (team of six)
+      status: approved

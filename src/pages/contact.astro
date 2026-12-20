@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import DraftNote from '../components/DraftNote.astro';
+import Icon from '../components/Icon.astro';
+import { getProfile } from '../lib/site';
+const profile = await getProfile();
+const l = profile.links;
+const items = [
+  l.email && { icon: 'mail', label: 'Email', value: l.email, href: `mailto:${l.email}` },
+  l.linkedin && { icon: 'linkedin', label: 'LinkedIn', value: l.linkedin.replace(/^https?:\/\/(www\.)?/, ''), href: l.linkedin },
+  l.github && { icon: 'github', label: 'GitHub', value: l.github.replace(/^https?:\/\//, ''), href: l.github },
+  l.orcid && { icon: 'orcid', label: 'ORCID', value: l.orcid.replace(/^https?:\/\//, ''), href: l.orcid },
+  l.googleScholar && { icon: 'scholar', label: 'Google Scholar', value: 'Profile', href: l.googleScholar },
+].filter(Boolean) as { icon: any; label: string; value: string; href: string }[];
+---
+<Base title="Contact" description={`How to contact ${profile.name}.`} noindex={items.length === 0}>
+  <PageHead eyebrow="Contact" title="Contact" lede={profile.availability || undefined} />
+  <section class="section">
+    <div class="wrap">
+      <DraftNote status={profile.raw.linksStatus} note={profile.raw.linksNote} />
+      {items.length === 0 ? <p class="empty">Nothing listed yet.</p> : (
+        <ul class="contact-list">
+          {items.map((i) => (
+            <li><a href={i.href} rel={i.icon === 'mail' ? undefined : 'me noopener'} target={i.icon === 'mail' ? undefined : '_blank'}>
+              <Icon name={i.icon} /><span><span class="label">{i.label}</span><span class="value">{i.value}</span></span>
+            </a></li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+</Base>

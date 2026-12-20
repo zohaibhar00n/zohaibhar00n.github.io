@@ -1,0 +1,6 @@
+---
+import { SHOW_DRAFTS, type Status } from '../lib/site';
+interface Props { status?: Status }
+const { status = 'approved' } = Astro.props;
+---
+{SHOW_DRAFTS && status !== 'approved' && <span class={`badge-status ${status}`}>{status === 'review' ? 'Review' : 'Draft'}</span>}

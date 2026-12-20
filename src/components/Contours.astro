@@ -1,0 +1,35 @@
+---
+// Topographic contour lines drawn in code (no stock imagery). Same seed gives the same drawing.
+interface Props { seed?: number; stroke?: string; class?: string; density?: number }
+const { seed = 1, stroke = '#7fa3d1', class: cls = 'contours', density = 14 } = Astro.props;
+
+function rand(n: number) {
+  const x = Math.sin(n * 9301 + seed * 49297) * 233280;
+  return x - Math.floor(x);
+}
+const W = 1200, H = 700;
+const centres = [0, 1, 2].map((i) => ({
+  x: 200 + rand(i + 1) * 800,
+  y: 120 + rand(i + 11) * 460,
+  a: 0.08 + rand(i + 21) * 0.1,
+  p: rand(i + 31) * Math.PI * 2,
+}));
+const paths: string[] = [];
+centres.forEach((c, ci) => {
+  for (let k = 1; k <= density; k++) {
+    const r = k * (26 + ci * 6);
+    const pts: string[] = [];
+    for (let s = 0; s <= 120; s++) {
+      const t = (s / 120) * Math.PI * 2;
+      const rr = r * (1 + c.a * Math.sin(3 * t + c.p + k * 0.15) + 0.05 * Math.sin(7 * t + c.p * 2));
+      pts.push(`${(c.x + rr * Math.cos(t)).toFixed(1)},${(c.y + rr * 0.72 * Math.sin(t)).toFixed(1)}`);
+    }
+    paths.push(`M${pts.join('L')}Z`);
+  }
+});
+---
+<svg class={cls} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <g fill="none" stroke={stroke} stroke-width="1" vector-effect="non-scaling-stroke">
+    {paths.map((d, i) => <path d={d} stroke-opacity={i % 5 === 0 ? 0.9 : 0.45} />)}
+  </g>
+</svg>

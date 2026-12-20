@@ -1,0 +1,30 @@
+- id: bsc-mining-uet
+  degree: BSc Mining Engineering
+  institution: University of Engineering and Technology (UET), Lahore
+  location: Lahore, Pakistan
+  period: 2023 to 2027 (expected)
+  sortDate: 2023-09-01
+  details:
+    - 'CGPA: 3.50 out of 4.00 (December 2026).'
+    - 'Coursework includes mine design, explosives, mineral processing, mine ventilation, and mining and environment.'
+  status: approved
+  note: From Zohaib's CV.
+
+- id: intermediate-kips
+  degree: Intermediate, Pre-Engineering
+  institution: KIPS Education System
+  location: Khanewal, Pakistan
+  period: 2021 to 2023
+  sortDate: 2021-03-01
+  details: []
+  status: approved
+  note: From Zohaib's CV and LinkedIn profile. Marks are left off on purpose.
+
+- id: matric-khanewal
+  degree: Matriculation, Computer Science
+  institution: Govt. Model Higher Secondary School, Khanewal
+  period: 2019 to 2021
+  sortDate: 2019-03-01
+  details: []
+  status: approved
+  note: From Zohaib's LinkedIn profile. Marks are left off on purpose.

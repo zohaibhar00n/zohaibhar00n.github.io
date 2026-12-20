@@ -1,0 +1,10 @@
+---
+import { SHOW_DRAFTS, type Status } from '../lib/site';
+interface Props { status?: Status; note?: string }
+const { status = 'approved', note } = Astro.props;
+const show = SHOW_DRAFTS && status !== 'approved';
+const label = status === 'review' ? 'Needs review' : 'Draft';
+---
+{show && (
+  <div class="draft-note" role="note"><strong>{label}</strong>{note ?? 'Not yet approved for the live site.'}</div>
+)}

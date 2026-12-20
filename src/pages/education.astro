@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import DraftNote from '../components/DraftNote.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import { getEducation } from '../lib/site';
+const items = await getEducation();
+---
+<Base title="Education" description="Degrees and academic background." noindex={items.length === 0}>
+  <PageHead eyebrow="Education" title="Education" />
+  <section class="section">
+    <div class="wrap narrow">
+      {items.length === 0 ? <p class="empty">Nothing listed yet.</p> : (
+        <ol class="timeline">
+          {items.map((e) => (
+            <li class="reveal">
+              <h2 class="h3">{e.data.degree} <StatusBadge status={e.data.status} /></h2>
+              <div class="org">{e.data.institution}{e.data.location && `, ${e.data.location}`}</div>
+              <div class="when">{e.data.period}</div>
+              <DraftNote status={e.data.status} note={e.data.note} />
+              {e.data.details.length > 0 && <ul>{e.data.details.map((d) => <li>{d}</li>)}</ul>}
+            </li>
+          ))}
+        </ol>
+      )}
+    </div>
+  </section>
+</Base>

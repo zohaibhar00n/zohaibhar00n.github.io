@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import DraftNote from '../components/DraftNote.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import { getSkills } from '../lib/site';
+const groups = await getSkills();
+---
+<Base title="Technical skills" description="Engineering software, laboratory methods and technical skills, with where each was used." noindex={groups.length === 0}>
+  <PageHead eyebrow="Skills" title="Technical skills" lede="Each skill is listed with the project or course where it was used." />
+  <section class="section">
+    <div class="wrap">
+      {groups.length === 0 ? <p class="empty">Nothing listed yet.</p> : (
+        <div class="skill-groups">
+          {groups.map((g) => (
+            <section class="panel reveal" aria-labelledby={`g-${g.group}`}>
+              <h2 id={`g-${g.group}`}>{g.group}</h2>
+              <ul class="skill-list">
+                {g.items.map((i) => (
+                  <li>
+                    <span class="name">{i.name}</span> <StatusBadge status={i.status} />
+                    {i.evidence && <span class="ev">{i.evidence}</span>}
+                    <DraftNote status={i.status} note={i.note} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+</Base>

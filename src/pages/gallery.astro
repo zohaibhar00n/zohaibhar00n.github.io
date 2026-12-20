@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import DraftNote from '../components/DraftNote.astro';
+import { getGallery, url } from '../lib/site';
+const items = await getGallery();
+---
+<Base title="Gallery and fieldwork" description="Photos from laboratories, mine visits and fieldwork." noindex={items.length === 0}>
+  <PageHead eyebrow="Fieldwork" title="Gallery" lede="Photos from laboratories, mine visits and site work." />
+  <section class="section">
+    <div class="wrap">
+      {items.length === 0 ? <p class="empty">Nothing listed yet.</p> : (
+        <div class="gallery">
+          {items.map((g) => (
+            <figure class="reveal">
+              <img src={url(g.data.src)} alt={g.data.alt} loading="lazy" decoding="async" />
+              <figcaption>{g.data.caption}{g.data.place && ` · ${g.data.place}`}{g.data.date && ` · ${g.data.date}`}
+                <DraftNote status={g.data.status} note={g.data.note} />
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+</Base>

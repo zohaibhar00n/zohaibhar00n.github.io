@@ -1,0 +1,104 @@
+# Add certificates, awards and courses here. Put scans in public/images/certificates/. Example:
+# - id: surpac-course
+#   title: Course or award name
+#   issuer: Organisation
+#   date: March 2026
+#   kind: Certificate
+#   url: https://link-to-verify (optional)
+#   image: { src: /images/certificates/surpac.jpg, alt: Certificate for ... }
+#   status: approved
+- id: aspire-leaders-2026
+  title: 2026 Aspire Leaders Program (40 hours of coursework)
+  issuer: Aspire Institute
+  date: December 2026
+  kind: Certificate
+  status: approved
+  note: Certificate PDF provided.
+
+- id: ciq-occupational-safety
+  title: CIQ Occupational Safety (score 100/100)
+  issuer: Athena Global Education
+  date: '2026'
+  kind: Course
+  status: approved
+  note: From Zohaib's CV. Add the exact month if known.
+
+- id: ciq-excavation-trenching
+  title: CIQ Excavation and Trenching Safety (score 100/100)
+  issuer: Athena Global Education
+  date: '2026'
+  kind: Course
+  status: approved
+  note: From Zohaib's CV. Add the exact month if known.
+
+- id: google-project-management
+  title: Google Project Management Professional Certificate
+  issuer: Google
+  date: 2025 to 2026
+  kind: Certificate
+  status: approved
+  note: From Zohaib's CV and LinkedIn profile. A verification link can be added.
+
+- id: google-ai-essentials
+  title: Google AI Essentials
+  issuer: Google
+  date: 2025 to 2026
+  kind: Certificate
+  status: approved
+  note: From Zohaib's CV and LinkedIn profile.
+
+- id: amal-fellowship
+  title: Amal Academy Career-Prep Fellowship (150+ hours)
+  issuer: Amal Academy
+  date: July 2026
+  kind: Training
+  status: approved
+  note: From Zohaib's CV.
+
+- id: digiskills-data-analytics
+  title: Data Analytics and Business Intelligence
+  issuer: DigiSkills Training Program
+  date: July 2026
+  kind: Course
+  status: approved
+  note: Certificate PDF provided. Certificate IDs are left off the site on purpose.
+
+- id: digiskills-communication
+  title: Communication and Soft Skills
+  issuer: DigiSkills Training Program
+  date: July 2026
+  kind: Course
+  status: approved
+  note: Certificate PDF provided.
+
+- id: digiskills-freelancing
+  title: Freelancing
+  issuer: DigiSkills Training Program
+  date: January 2022
+  kind: Course
+  status: approved
+  note: Certificate PDF provided.
+
+- id: digiskills-seo
+  title: Search Engine Optimization
+  issuer: DigiSkills Training Program
+  date: January 2022
+  kind: Course
+  status: approved
+  note: Certificate PDF provided.
+
+- id: techomine-3
+  title: TECHOMINE 3.0
+  issuer: '[Issuer]'
+  date: '[Date]'
+  kind: Certificate
+  status: review
+  note: Listed on Zohaib's LinkedIn profile with no issuer or date. Add both, and what the certificate was for.
+
+- id: office-management-diploma
+  title: Diploma in Office Management (Microsoft Office)
+  issuer: '[Issuer]'
+  date: '[Date]'
+  kind: Course
+  status: review
+  note: Listed on Zohaib's LinkedIn profile. Add the issuer and date.

@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import DraftNote from '../components/DraftNote.astro';
+import { getProfile, getSections, url } from '../lib/site';
+const profile = await getProfile();
+const { visible } = await getSections();
+const p = profile.raw;
+const paragraphs = profile.about.split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean);
+const related = visible.filter((s) => ['/education/', '/certifications/', '/gallery/', '/cv/'].includes(s.href));
+---
+<Base title="About" description={`About ${profile.name}${profile.headline ? `, ${profile.headline}` : ''}.`}>
+  <PageHead eyebrow="About" title={`About ${profile.name.split(' ')[0]}`} lede={profile.headline} />
+  <section class="section">
+    <div class="wrap layout-2">
+      <div class="prose">
+        <DraftNote status={p.aboutStatus} note={p.aboutNote} />
+        {paragraphs.length ? paragraphs.map((t) => <p>{t}</p>) : <p class="empty">Nothing here yet.</p>}
+        {profile.focusAreas.length > 0 && (
+          <>
+            <h2>Areas of interest</h2>
+            <DraftNote status={p.focusAreasStatus} note={p.focusAreasNote} />
+            <ul class="chips">{profile.focusAreas.map((f) => <li class="chip">{f}</li>)}</ul>
+          </>
+        )}
+      </div>
+      <aside class="aside">
+        {profile.photo.src && <img src={url(profile.photo.src)} alt={profile.photo.alt} width="600" height="750" style="border-radius:16px" />}
+        {related.length > 0 && (
+          <div class="panel">
+            <h2>More</h2>
+            <ul style="list-style:none;padding:0;margin:0">{related.map((s) => <li><a href={url(s.href)}>{s.label}</a></li>)}</ul>
+          </div>
+        )}
+      </aside>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,60 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getProjects, projectCategories } from '../../lib/site';
+const projects = await getProjects();
+const used = projectCategories.filter((c) => projects.some((p) => p.data.category === c));
+---
+<Base title="Projects" description="Engineering projects in mining, mineral processing and critical minerals." noindex={projects.length === 0}>
+  <PageHead eyebrow="Work" title="Projects" lede="Course, design and research projects, each with its aims, method and results." />
+  <section class="section">
+    <div class="wrap">
+      {projects.length === 0 ? <p class="empty">Nothing listed yet.</p> : (
+        <>
+          <div class="filters">
+            <label for="project-search" class="visually-hidden">Search projects</label>
+            <input id="project-search" class="search" type="search" placeholder="Search projects, tools or topics" autocomplete="off" />
+            {used.length > 1 && (
+              <div class="filter-buttons" role="group" aria-label="Filter by category">
+                <button type="button" data-filter="all" aria-pressed="true">All</button>
+                {used.map((c) => <button type="button" data-filter={c} aria-pressed="false">{c}</button>)}
+              </div>
+            )}
+            <p class="result-count" aria-live="polite" id="result-count">{projects.length} {projects.length === 1 ? 'project' : 'projects'}</p>
+          </div>
+          <h2 class="visually-hidden">Project list</h2>
+          <div class="grid" id="project-grid">
+            {projects.map((p, i) => <ProjectCard project={p} index={i} />)}
+          </div>
+          <p class="empty" id="no-results" hidden>No projects match. Try another word or category.</p>
+        </>
+      )}
+    </div>
+  </section>
+  <script>
+    const input = document.getElementById('project-search') as HTMLInputElement | null;
+    const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('#project-grid > .card'));
+    const count = document.getElementById('result-count');
+    const none = document.getElementById('no-results');
+    let category = 'all';
+    function apply() {
+      const q = (input?.value || '').trim().toLowerCase();
+      let shown = 0;
+      for (const c of cards) {
+        const ok = (category === 'all' || c.dataset.category === category) && (!q || (c.dataset.search || '').includes(q));
+        c.hidden = !ok;
+        if (ok) { shown++; c.classList.add('in'); }
+      }
+      if (count) count.textContent = `${shown} ${shown === 1 ? 'project' : 'projects'}`;
+      if (none) none.hidden = shown !== 0;
+    }
+    input?.addEventListener('input', apply);
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      category = b.dataset.filter || 'all';
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      apply();
+    }));
+  </script>
+</Base>

@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import DraftNote from '../components/DraftNote.astro';
+import { getCertifications, url } from '../lib/site';
+const items = await getCertifications();
+---
+<Base title="Certifications and achievements" description="Certificates, courses and awards." noindex={items.length === 0}>
+  <PageHead eyebrow="Recognition" title="Certifications and achievements" />
+  <section class="section">
+    <div class="wrap">
+      {items.length === 0 ? <p class="empty">Nothing listed yet.</p> : (
+        <h2 class="visually-hidden">Certificates and awards</h2>
+        <div class="grid">
+          {items.map((c) => (
+            <article class="card reveal">
+              {c.data.image && <div class="card-media" style="background:#fff"><img src={url(c.data.image.src)} alt={c.data.image.alt} loading="lazy" style="object-fit:contain" /></div>}
+              <div class="card-body">
+                <div class="meta"><span>{c.data.kind}</span><span>{c.data.date}</span></div>
+                <h3>{c.data.title}</h3>
+                <p>{c.data.issuer}</p>
+                {c.data.url && <p><a href={c.data.url} rel="noopener" target="_blank" style="position:relative;z-index:1">Verify</a></p>}
+                <DraftNote status={c.data.status} note={c.data.note} />
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+</Base>

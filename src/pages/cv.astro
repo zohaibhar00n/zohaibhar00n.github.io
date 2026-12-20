@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import Icon from '../components/Icon.astro';
+import { getProfile, getEducation, getExperience, getProjects, getSkills, getPublications, getCertifications, url } from '../lib/site';
+const profile = await getProfile();
+const [education, experience, projects, skills, pubs, certs] = await Promise.all([
+  getEducation(), getExperience(), getProjects(), getSkills(), getPublications(), getCertifications(),
+]);
+const empty = !profile.cvFile && education.length + experience.length + projects.length === 0;
+---
+<Base title="CV" description={`Curriculum vitae of ${profile.name}.`} noindex={empty}>
+  <PageHead eyebrow="Résumé" title="Curriculum vitae" lede={profile.cvUpdated ? `Last updated ${profile.cvUpdated}.` : undefined}>
+    <div class="actions no-print" style="margin-top:1rem">
+      {profile.cvFile && <a class="btn btn-primary" href={url(`/cv/${profile.cvFile}`)} download><Icon name="download" /> Download CV (PDF)</a>}
+      <button class="btn btn-outline" type="button" onclick="window.print()">Print or save this page as PDF</button>
+    </div>
+  </PageHead>
+  <section class="section">
+    <div class="wrap narrow">
+      {empty && <p class="empty">Nothing listed yet.</p>}
+      <header>
+        <h2 class="cv-name" style="margin-top:0">{profile.name}</h2>
+        {profile.headline && <p>{profile.headline}</p>}
+        <p class="muted">{[profile.location, profile.links.email, profile.links.linkedin, profile.links.github].filter(Boolean).join(' · ')}</p>
+      </header>
+      {education.length > 0 && (<>
+        <h2>Education</h2>
+        {education.map((e) => <div style="margin-bottom:1rem"><strong>{e.data.degree}</strong> <StatusBadge status={e.data.status} /><br />{e.data.institution} · {e.data.period}
+          {e.data.details.length > 0 && <ul>{e.data.details.map((x) => <li>{x}</li>)}</ul>}</div>)}
+      </>)}
+      {experience.length > 0 && (<>
+        <h2>Experience</h2>
+        {experience.map((e) => <div style="margin-bottom:1rem"><strong>{e.data.role}, {e.data.organization}</strong> <StatusBadge status={e.data.status} /><br /><span class="muted">{e.data.period}</span><p style="margin:.3rem 0 0">{e.data.summary}</p>
+          {e.data.type === 'internship' && e.data.highlights.length > 0 && <ul>{e.data.highlights.map((h) => <li>{h}</li>)}</ul>}</div>)}
+      </>)}
+      {projects.length > 0 && (<>
+        <h2>Selected projects</h2>
+        <ul>{projects.map((p) => <li><a href={url(`/projects/${p.id}/`)}>{p.data.title}</a> ({p.data.period}) <StatusBadge status={p.data.status} />. {p.data.summary}</li>)}</ul>
+      </>)}
+      {pubs.length > 0 && (<>
+        <h2>Publications</h2>
+        <ul>{pubs.map((p) => <li>{p.data.authors}. {p.data.title}. <em>{p.data.venue}</em>, {p.data.year}.</li>)}</ul>
+      </>)}
+      {skills.length > 0 && (<>
+        <h2>Skills</h2>
+        {skills.map((g) => <p><strong>{g.group}:</strong> {g.items.map((i) => i.name).join('; ')}</p>)}
+      </>)}
+      {certs.length > 0 && (<>
+        <h2>Certifications and awards</h2>
+        <ul>{certs.map((c) => <li>{c.data.title}, {c.data.issuer}, {c.data.date}</li>)}</ul>
+      </>)}
+    </div>
+  </section>
+</Base>
