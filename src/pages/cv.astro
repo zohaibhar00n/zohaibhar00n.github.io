@@ -37,7 +37,7 @@ const empty = !profile.cvFile && education.length + experience.length + projects
       </>)}
       {projects.length > 0 && (<>
         <h2>Selected projects</h2>
-        <ul>{projects.map((p) => <li><a href={url(`/projects/${p.id}/`)}>{p.data.title}</a> ({p.data.period}) <StatusBadge status={p.data.status} />. {p.data.summary}</li>)}</ul>
+        <ul>{projects.map((p) => <li><a href={url(`/projects/${p.id}/`)}>{p.data.title}</a>, {p.data.period}. {p.data.summary}<StatusBadge status={p.data.status} /></li>)}</ul>
       </>)}
       {pubs.length > 0 && (<>
         <h2>Publications</h2>
